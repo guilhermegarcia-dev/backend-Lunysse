@@ -3,8 +3,7 @@ from datetime import date, datetime
 from typing import Optional, List
 from models.models import UserType, AppointmentStatus, RequestStatus
 
-#schemas
-
+# User schemas
 class UserBase(BaseModel):
     email: EmailStr
     name: str
@@ -15,67 +14,80 @@ class UserCreate(UserBase):
     specialty: Optional[str] = None
     crp: Optional[str] = None
     phone: Optional[str] = None
-    birth_date: str
+    birth_date: Optional[date] = None
 
 class UserLogin(BaseModel):
     email: EmailStr
     password: str
-    
+
 class User(UserBase):
     id: int
     specialty: Optional[str] = None
     crp: Optional[str] = None
     phone: Optional[str] = None
     created_at: datetime
-    
+
     class Config:
         from_attributes = True
-        
+
 class Token(BaseModel):
     access_token: str
     token_type: str
     user: User
 
+# Patient schemas
 class PatientBase(BaseModel):
     name: str
     email: EmailStr
     phone: str
     birth_date: date
 
-class PatientCreated(PatientBase):
+class PatientCreate(PatientBase):
     psychologist_id: int
 
 class Patient(PatientBase):
     id: int
     age: int
     status: str
-    psychologist_id: Optional[str] = None
-    total_session: Optional[int] = 0
+    psychologist_id: Optional[int] = None
+    total_sessions: Optional[int] = 0
     created_at: datetime
 
     class Config:
         from_attributes = True
 
+# Appointment schemas
 class AppointmentBase(BaseModel):
     patient_id: int
     psychologist_id: int
     date: date
     time: str
     description: str
-    duration: Optional[int]= 50
-    
+    duration: Optional[int] = 50
+
 class AppointmentCreate(AppointmentBase):
     pass
 
-class AppointmentUpdate(AppointmentBase):
+class AppointmentUpdate(BaseModel):
     date: Optional[date] = None
     time: Optional[str] = None
     status: Optional[AppointmentStatus] = None
-    description: Optional[str]= None
-    duration: Optional[int]= 50
-    notes: Optional[str]= None
-    full_report: Optional[str]= None
-    
+    description: Optional[str] = None
+    duration: Optional[int] = None
+    notes: Optional[str] = None
+    full_report: Optional[str] = None
+
+class Appointment(AppointmentBase):
+    id: int
+    status: AppointmentStatus
+    notes: str
+    full_report: str
+    created_at: datetime
+
+    class Config:
+        from_attributes = True
+
+# Request schemas
 class RequestBase(BaseModel):
     patient_name: str
     patient_email: EmailStr
@@ -84,15 +96,15 @@ class RequestBase(BaseModel):
     description: str
     urgency: str
     preferred_dates: List[str]
-    preferred_time: List[str]
+    preferred_times: List[str]
 
 class RequestCreate(RequestBase):
     pass
 
 class RequestUpdate(BaseModel):
     status: RequestStatus
-    notes: Optional[str]= None
-    
+    notes: Optional[str] = None
+
 class Request(RequestBase):
     id: int
     status: RequestStatus
@@ -100,9 +112,10 @@ class Request(RequestBase):
     created_at: datetime
     updated_at: Optional[datetime] = None
 
-class config: 
-    from_attributes = True
-    
+    class Config:
+        from_attributes = True
+
+# Psychologist schemas
 class Psychologist(BaseModel):
     id: int
     name: str
@@ -112,16 +125,17 @@ class Psychologist(BaseModel):
     class Config:
         from_attributes = True
 
+# Report schemas
 class ReportStats(BaseModel):
     active_patients: int
     total_sessions: int
-    completed_session: int
+    completed_sessions: int
     attendance_rate: str
     risk_alerts: int
 
 class FrequencyData(BaseModel):
     month: str
-    session: int
+    sessions: int
 
 class StatusData(BaseModel):
     name: str
@@ -136,8 +150,8 @@ class RiskAlert(BaseModel):
     date: str
 
 class ReportsData(BaseModel):
-    status: ReportStats
+    stats: ReportStats
     frequency_data: List[FrequencyData]
     status_data: List[StatusData]
-    patient_data: List[StatusData]
+    patients_data: List[StatusData]
     risk_alerts: List[RiskAlert]

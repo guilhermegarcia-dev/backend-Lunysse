@@ -4,7 +4,7 @@ from sqlalchemy.orm import sessionmaker
 
 SQLITE_DATABASE_URL = "sqlite:///./lunysse.db"
 
-engine = create_engine(
+engine =  create_engine(
     SQLITE_DATABASE_URL, connect_args={"check_same_thread" : False}
 )
 sessionLocal = sessionmaker(autocommit = False, autoflush=False, bind=engine)

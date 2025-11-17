@@ -38,7 +38,7 @@ deactivate () {
 # unset irrelevant variables
 deactivate nondestructive
 
-VIRTUAL_ENV="D:\Users\1067948\Documents\GitHub\Lunysse-backend\venv"
+VIRTUAL_ENV="D:\Users\1067948\Documents\GitHub\backend-Lunysse\venv"
 export VIRTUAL_ENV
 
 _OLD_VIRTUAL_PATH="$PATH"
