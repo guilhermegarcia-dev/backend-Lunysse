@@ -2,6 +2,7 @@ from pydantic import BaseModel, EmailStr
 from datetime import date, datetime
 from typing import Optional, List
 from models.models import UserType, AppointmentStatus, RequestStatus
+from datetime import date as DateType
 
 # User schemas
 class UserBase(BaseModel):
@@ -83,13 +84,14 @@ class AppointmentCreate(AppointmentBase):
     pass
 
 class AppointmentUpdate(BaseModel):
-    date: Optional[date] = None
+    date: Optional[DateType] = None
     time: Optional[str] = None
     status: Optional[AppointmentStatus] = None
     description: Optional[str] = None
     duration: Optional[int] = None
     notes: Optional[str] = None
     full_report: Optional[str] = None
+ 
 
 class Appointment(AppointmentBase):
     id: int

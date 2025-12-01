@@ -56,8 +56,25 @@ async def create_appointment(
     db.add(db_appointment)
     db.commit()
     db.refresh(db_appointment)
-    
+
+    # ---- ENVIO DE E-MAIL ----
+    psychologist = db.query(User).filter(User.id == appointment_data.psychologist_id).first()
+    patient = db.query(Patient).filter(Patient.id == appointment_data.patient_id).first()
+    subject = "Novo agendamento confirmado!"
+
+    content = f"""
+    <h3>Olá, {patient.name}!</h3>
+    <p>Seu agendamento foi confirmado com sucesso.</p>
+    <p><b>Data:</b> {appointment_data.date}<br>
+    <b>Horário:</b> {appointment_data.time}<br>
+    <b>Psicólogo:</b> {psychologist.name}</p>
+    <p>Qualquer dúvida, estamos à disposição.</p>
+    """
+
+    send_email(patient.email, subject, content)
+
     return db_appointment
+
 
 @router.put("/{appointment_id}", response_model=AppointmentSchema)
 async def update_appointment(
